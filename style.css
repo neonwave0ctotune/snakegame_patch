@@ -1,0 +1,172 @@
+/* =======================
+   VARIABLES GLOBALES
+======================= */
+:root {
+  --blue: #00ffff;
+  --orange: #ff9800;
+}
+
+/* =======================
+   BODY
+======================= */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #0c0042, #000);
+  color: white;
+  font-family: monospace;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =======================
+   TITULO
+======================= */
+h1 {
+  margin-bottom: 10px;
+  color: var(--blue);
+  text-shadow: 0 0 15px var(--blue);
+}
+
+/* =======================
+   HUD (PUNTAJES)
+======================= */
+.hud {
+  width: 340px;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+#scoreBlue {
+  color: var(--blue);
+  text-shadow: 0 0 10px var(--blue);
+}
+
+#scoreOrange {
+  color: var(--orange);
+  text-shadow: 0 0 10px var(--orange);
+}
+
+/* =======================
+   MARCO NEON (EXTERNO)
+======================= */
+.frame {
+  position: relative;
+  padding: 20px;
+  border-radius: 8px;
+
+  /* Neon */
+  box-shadow:
+    0 0 15px var(--blue),
+    0 0 30px var(--blue),
+    0 0 60px var(--blue);
+}
+
+/* =======================
+   CANVAS (SIN NEON)
+======================= */
+canvas { background: radial-gradient(circle at center, #050d14, #000);
+  border: 3px solid var(--tron-border);
+
+  box-shadow:
+    0 0 12px var(--tron-border),
+    0 0 25px var(--tron-border),
+    0 0 45px var(--tron-border);
+
+  animation: neonPulse 2s infinite alternate;
+}
+
+/* Pulso neon */
+@keyframes neonPulse {
+  0% {
+    box-shadow:
+      0 0 8px var(--tron-border),
+      0 0 18px var(--tron-border),
+      0 0 35px var(--tron-border);
+  }
+  100% {
+    box-shadow:
+      0 0 16px var(--tron-border),
+      0 0 32px var(--tron-border),
+      0 0 60px var(--tron-border);
+  }
+}
+
+/* =======================
+   ESTADO 2 JUGADORES
+   (CLASE QUE SE CAMBIA DESDE JS)
+======================= */
+.frame.dual {
+  box-shadow:
+    0 0 15px var(--blue),
+    0 0 30px var(--orange),
+    0 0 60px var(--blue);
+}
+
+/* =======================
+   PAUSA (OPCIONAL FUTURO)
+======================= */
+.paused {
+  opacity: 0.85;
+}
+
+.game-wrapper {
+  display: inline-block;
+  padding: 25px; /* espacio para el marco neon */
+}
+
+:root {
+  --tron-neon: #00ffff;
+}
+
+body {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  background: #0c0042;
+  color: var(--tron-neon);
+}
+
+/* TEXTO TRON */
+h1 {
+  text-shadow:
+    0 0 5px var(--tron-neon),
+    0 0 10px var(--tron-neon),
+    0 0 20px var(--tron-neon);
+}
+
+/* TABLERO */
+canvas {
+  background: radial-gradient(circle at center, #050d14, #000);
+  border: 3px solid var(--tron-neon);
+
+  /* glow EXACTAMENTE como texto */
+  box-shadow:
+    0 0 6px var(--tron-neon),
+    0 0 12px var(--tron-neon),
+    0 0 24px var(--tron-neon);
+
+  animation: tronGlow 2.5s ease-in-out infinite alternate;
+
+}
+
+/* Pulso suave, lento */
+@keyframes tronGlow {
+  0% {
+    box-shadow:
+      0 0 6px var(--tron-neon),
+      0 0 12px var(--tron-neon),
+      0 0 24px var(--tron-neon);
+  }
+
+  100% {
+    box-shadow:
+      0 0 10px var(--tron-neon),
+      0 0 22px var(--tron-neon),
+      0 0 40px var(--tron-neon);
+  }
+}
